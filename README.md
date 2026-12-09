@@ -1,235 +1,338 @@
-🏕️ GearUp – Sports Gear Rental Platform
-Rent Sports & Outdoor Gear Instantly
-GearUp is a full-stack sports and outdoor equipment rental platform that connects customers with sports gear providers. Customers can explore available equipment, rent gear, make secure online payments, and manage rental activities. Providers manage inventory and rental orders, while admins oversee users, categories, gear listings, and platform activities.
+# GearUp – Sports & Outdoor Gear Rental Platform (Frontend)
 
-This repository contains the frontend application of GearUp.
-🌐 Live Links & Repositories
-Resource Link
-🚀 Live Frontend Visit GearUp
-⚙️ Live Backend API Visit Live Server
-📚 API Documentation View Postman Documentation
-💻 Frontend GitHub Gearup-client-side
-🔧 Backend GitHub assigenment--4
+**Rent Sports & Outdoor Gear Instantly**
 
-📖 Project Overview
-GearUp simplifies renting sports and outdoor equipment through a user-friendly web application.
+GearUp is a modern and responsive web application for renting sports and outdoor equipment. Customers can explore available gear, place rental orders, make online payments, and leave reviews. Providers can manage their products and rental orders, while administrators oversee platform activities.
 
-The platform supports three user roles:
+---
 
-- Customer
-- Provider
-- Admin
-  Customers can browse gear, place rental orders, complete payments, view rental history, and leave reviews. Providers can manage their gear inventory, stock availability, and rental orders. Admins can manage users, categories, gear listings, and rental activities.
-  ✨ Features
-  🌍 Public Features
-- Browse available sports and outdoor gear.
-- Search gear by keyword.
-- Filter by category, brand, and availability.
-- View detailed gear information.
-- Pagination and sorting.
-- Responsive user interface.
-  👤 Customer Features
-- User registration and login.
-- JWT-based authentication.
-- Browse gear and view details.
-- Rent sports and outdoor equipment.
-- View rental history.
-- Complete payments through Stripe.
-- View payment history.
-- Leave gear reviews.
-- Manage personal profile.
-- Access customer dashboard.
-  🏪 Provider Features
-- Provider dashboard.
-- Add, update, and delete gear listings.
-- Manage stock and availability.
-- View customer rental orders.
-- Update rental order status.
-- Manage provider profile.
-  🛡️ Admin Features
-- Admin dashboard.
-- View and manage users.
-- Activate or suspend users.
-- Manage gear categories.
-- View all gear listings.
-- View all rental orders.
-- Monitor platform activities.
-  🛠️ Technology Stack
-  Frontend
-- Next.js 16 (App Router)
-- React 19
-- TypeScript
-- Tailwind CSS v4
-- Base UI / shadcn
-- Lucide React
-- Sonner
-- next-themes
-  Backend Integration
-- Node.js
-- Express.js
-- TypeScript
-- REST API
-- PostgreSQL
-- Prisma ORM
-  Authentication
-- JWT Authentication
-- Role-Based Access Control
-- Protected Routes
-  Payment Integration
-- Stripe Checkout
-- Backend Payment Verification
-- Stripe Webhook-based Payment Confirmation
-  📁 Project Structure
-  The application follows a modular Next.js App Router structure. The example below illustrates the high-level organization; exact folders may vary in the current source code.
-  Gearup-client-side/
-  │
-  ├── public/
-  ├── src/
-  │ ├── app/
-  │ │ ├── (auth)/
-  │ │ ├── (dashboard)/
-  │ │ ├── (public)/
-  │ │ ├── layout.tsx
-  │ │ └── page.tsx
-  │ ├── components/
-  │ ├── hooks/
-  │ ├── lib/
-  │ ├── providers/
-  │ ├── services/
-  │ └── types/
-  │
-  ├── next.config.ts
-  ├── package.json
-  └── README.md
-  🔐 Authentication & Authorization
-  GearUp uses JWT-based authentication integrated with the backend REST API.
+## 📖 Project Overview
 
-The frontend provides:
+GearUp is a full-stack sports and outdoor equipment rental platform designed to provide a smooth and user-friendly rental experience.
 
-- Registration and login interfaces.
-- Authenticated user sessions.
-- Protected dashboard routes.
-- Role-based dashboard access.
-- Logout functionality.
-- Access to role-specific features.
-  Supported Roles
-  CUSTOMER
-  PROVIDER
-  ADMIN
-  💳 Payment Integration
-  GearUp integrates Stripe Checkout for rental payments.
-  Payment Workflow
-  Select Gear
-  |
-  v
-  Create Rental Order
-  |
-  v
-  Request Payment Session
-  |
-  v
-  Redirect to Stripe Checkout
-  |
-  v
-  Complete Payment
-  |
-  v
-  Backend Webhook Verification
-  |
-  v
-  Update Payment & Rental Status
-  Payments confirmation and sensitive payment operations are handled by the backend.
-  ⚙️ Getting Started
-  Prerequisites
-  Make sure you have installed:
-- Node.js (20 or later recommended)
-- npm
-- Git
-  Check installed versions:
-  node -v
-  npm -v
-  git --version
+The frontend provides an intuitive interface for three different user roles:
 
-1. Clone the Repository
-   git clone https://github.com/Mahmudul150/Gearup-client-side.git
-2. Navigate to the Project Directory
-   cd Gearup-client-side
-3. Install Dependencie
-   npm install
-4. Configure Environment Variables
-   Create a .env.local file in the project root. Add the backend API base URL using the exact variable name referenced in the frontend source code.
+- **CUSTOMER** – Browse gear, rent equipment, make payments, and submit reviews.
+- **PROVIDER** – Manage gear listings, inventory, and rental orders.
+- **ADMIN** – Manage users, categories, gear listings, and rental activities.
 
-Example:
-NEXT*PUBLIC_API_URL=https://assigenment4-three.vercel.app
-Important: NEXT_PUBLIC_API_URL is an example variable name. Confirm the actual name in your source code before using it. If your application uses a different name, use that instead. Never expose database credentials, JWT secrets, Stripe secret keys, webhook secrets, or other private keys through NEXT_PUBLIC* variables. 5. Start the Development Server
+The application communicates with a separate REST API backend to handle authentication, database operations, rental management, and payment processing.
+
+---
+
+## ✨ Features
+
+### 🌍 Public Features
+
+- Simple and responsive landing page
+- Browse available sports and outdoor gear
+- Search gear by keyword
+- Filter products by category
+- Filter products by brand
+- Filter by availability
+- View detailed gear information
+- Pagination and sorting
+- Responsive navigation
+
+### 👤 Customer Features
+
+- User registration and login
+- Customer dashboard
+- Profile management
+- Profile image upload
+- Browse available gear
+- View gear details
+- Create rental orders
+- View rental history
+- Online payment integration
+- Payment history
+- Submit reviews after completing rentals
+- Track rental order status
+
+### 🏪 Provider Features
+
+- Provider dashboard
+- Provider profile management
+- Add new gear
+- Manage product inventory
+- Manage stock availability
+- View rental orders
+- Update rental status
+- Monitor rental activities
+
+### 🛡️ Admin Features
+
+- Admin dashboard
+- View all users
+- Activate or suspend users
+- Manage categories
+- View all gear listings
+- View all rental orders
+- Monitor platform activities
+
+### 💳 Payment Integration
+
+- Stripe payment integration
+- Online rental payment
+- Secure payment workflow
+- Payment verification through backend
+- Payment status tracking
+
+### 🎨 UI & User Experience
+
+- Responsive design
+- Reusable UI components
+- shadcn/ui components with Base UI
+- Tailwind CSS styling
+- Toast notifications
+- Loading states and skeletons
+- Form validation
+- User-friendly dashboards
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+
+| Category             | Technologies         |
+| -------------------- | -------------------- |
+| Framework            | Next.js              |
+| Language             | TypeScript           |
+| Styling              | Tailwind CSS         |
+| UI Components        | shadcn/ui            |
+| Component Foundation | Base UI              |
+| Icons                | Lucide React         |
+| Theme Management     | next-themes          |
+| Notifications        | Sonner               |
+| API Communication    | Fetch / API Services |
+
+### Backend Integration
+
+| Category       | Technologies |
+| -------------- | ------------ |
+| Runtime        | Node.js      |
+| Framework      | Express.js   |
+| Language       | TypeScript   |
+| Database       | PostgreSQL   |
+| ORM            | Prisma ORM   |
+| Authentication | JWT          |
+| Payment        | Stripe       |
+
+---
+
+## 🔄 Application Flow
+
+1. Users visit the GearUp website.
+2. Users register or log in.
+3. The application provides role-specific dashboard access.
+4. Providers add and manage sports and outdoor gear.
+5. Customers browse and select available equipment.
+6. Customers create rental orders.
+7. Customers complete payments through the integrated payment gateway.
+8. The backend verifies payment and updates rental status.
+9. Customers track their rental orders.
+10. Customers submit reviews after completing rentals.
+11. Administrators manage users, categories, gear, and rental activities.
+
+---
+
+## 💳 Payment Workflow
+
+The frontend integrates with the backend payment system to provide a smooth checkout experience.
+
+```text
+Customer Selects Gear
+        |
+        ▼
+Create Rental Order
+        |
+        ▼
+Initiate Payment
+        |
+        ▼
+Redirect to Payment Gateway
+        |
+        ▼
+Complete Payment
+        |
+        ▼
+Backend Payment Verification
+        |
+        ▼
+Payment Status Updated
+        |
+        ▼
+Rental Status Updated
+        |
+        ▼
+Payment Success / Failure
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+gearup-client-side/
+│
+├── public/
+│
+├── src/
+│   │
+│   ├── app/
+│   │
+│   ├── components/
+│   │   ├── admin/
+│   │   ├── auth/
+│   │   ├── customer/
+│   │   ├── provider/
+│   │   └── ui/
+│   │
+│   ├── actions/
+│   │
+│   ├── services/
+│   │
+│   ├── lib/
+│   │
+│   └── types/
+│
+├── components.json
+├── next.config.ts
+├── package.json
+├── tsconfig.json
+└── ...
+```
+
+---
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_FRONTEND_REPOSITORY_URL
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd gearup-client-side
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env.local` file in the project root.
+
+```env
+NEXT_PUBLIC_BACKEND_URL=http://localhost:5000
+```
+
+For production, use your deployed backend URL:
+
+```env
+NEXT_PUBLIC_BACKEND_URL=https://assigenment4-three.vercel.app
+```
+
+**Note:** Use the exact environment variable names required by your frontend API configuration. Add other variables only if required.
+
+### 5. Run the Development Server
+
+```bash
 npm run dev
-Open http://localhost:3000 in your browser.
-📜 Available Scripts
-Command Description
-npm run dev Start the development server
-npm run build Create an optimized production build
-npm run start Start the production server
-npm run lint Run ESLint
+```
 
-🏗️ Build for Production
-Create a production build:
+Open your browser:
+
+```text
+http://localhost:3000
+```
+
+### 6. Build for Production
+
+```bash
 npm run build
-Start the production server:
+```
+
+### 7. Start Production Server
+
+```bash
 npm run start
-🚀 Deployment
-The frontend application can be deployed using Vercel.
-Deployment Steps
+```
 
-1. Push the frontend source code to GitHub.
+---
+
+## 🔐 Authentication & Authorization
+
+The frontend communicates with the backend authentication system.
+
+Supported roles:
+
+- CUSTOMER
+- PROVIDER
+- ADMIN
+
+Features include:
+
+- Login and registration
+- Role-based dashboard access
+- Protected pages
+- Authentication state management
+- Secure API communication
+- User profile management
+
+---
+
+## 🌍 Deployment
+
+The frontend is designed to be deployed on Vercel.
+
+To deploy your own version:
+
+1. Push the frontend repository to GitHub.
 2. Import the repository into Vercel.
-3. Configure the required frontend environment variables.
-4. Set the production backend API URL.
-5. Deploy the application.
-6. Test authentication, gear browsing, rental orders, dashboards, and payment redirects.
-   Production Links
+3. Configure the required environment variables.
+4. Deploy the application.
+5. Verify the backend API connection.
+6. Test authentication, rental, and payment workflows.
 
-- Frontend: GearUp Live Website
-- Backend: GearUp Live API
-- API Documentation: Postman API Docs
-  📚 API Documentation
-  The frontend communicates with the GearUp backend through RESTful APIs.
+---
 
-The backend provides endpoints for:
+## 🌐 Live Links
 
-- Authentication
-- User and profile management
-- Categories
-- Gear management
-- Rental orders
-- Payments
-- Reviews
-- Provider operations
-- Admin operations
-  For detailed endpoints, request bodies, response examples, and testing instructions:
+- **Frontend Repository:** https://github.com/Mahmudul150/Gearup-client
+- **Live Frontend:** https://gearupclient-theta.vercel.app/
+- **Backend Repository:** https://github.com/Mahmudul150/assigenment--4
+- **Live Backend:** https://assigenment4-three.vercel.app/
+- **API Documentation:** https://documenter.getpostman.com/view/50323079/2sBY4QreQL
 
-View GearUp API Documentation
-📸 Screenshots
-Add screenshots of the actual application to showcase its interface.
+---
 
-Live Link : https://gearupclient-theta.vercel.app/
+## 👨‍💻 Author
 
-Suggested screenshots:
+**Mahmudul Hasan**
 
-- Home Page
-- Gear Listing Page
-- Gear Details Page
-- Login and Registration
-- Customer Dashboard
-- Provider Dashboard
-- Admin Dashboard
-- Payment Flow
-  Example:
-  ![GearUp Homepage](./public/images/homepage.png)
-  👨‍💻 Author
-  Mahmudul Hasan
-- GitHub: @Mahmudul150
-  📜 License
-  This project is created for educational purposes.
-  ⭐ If you find this project useful, consider giving the repository a star!
+Full Stack Developer
 
-Built with ❤️ by Mahmudul Hasan
+Diploma in Computer Technology  
+Feni Polytechnic Institute
+
+GitHub: https://github.com/Mahmudul150
+
+---
+
+## 📜 License
+
+This project is created for educational purposes.
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
+
+**GearUp – Rent Sports & Outdoor Gear Instantly.**
